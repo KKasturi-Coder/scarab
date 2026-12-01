@@ -74,6 +74,7 @@ DEF_PARAM( periodic_dump                , PERIODIC_DUMP             , Flag   , F
 
 DEF_PARAM( file_tag                     , FILE_TAG                  , char * , string    , ""       ,       )
 DEF_PARAM( output_dir                   , OUTPUT_DIR                , char * , string    , "."      ,       )
+DEF_PARAM( pc_profile                   , PC_PROFILE                , Flag   , Flag      , FALSE    ,       )  // lab4: per-load-PC miss profile -> pc_profile.csv
 DEF_PARAM( status_file                  , STATUS_FILE               , char * , string    , NULL     ,       )
 DEF_PARAM( bindir                       , BINDIR                    , char * , string    , NULL     ,       )
 

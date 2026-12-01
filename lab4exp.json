@@ -1,0 +1,84 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp",
+  "workload_manager": "slurm",
+  "root_dir": "/home/kkasturi",
+  "application_dir": "/home/kkasturi/applications",
+  "scarab_path": "/home/kkasturi/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/home/kkasturi/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": null,
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "base": {
+      "params": "",
+      "binary": "scarab_current",
+      "slurm_options": "--partition=128x24",
+      "memory_overhead_mb": 0
+    },
+    "deep": {
+      "params": "--pref_framework_on 1 --pref_dl0_fill_dcache 1 --pref_num_dcache_prefetchers 1 --pref_dcache_prefetchers TYPE_IPCP,DEST_DCACHE --pref_ipcp_cs_degree 8 --pref_ipcp_gs_degree 8 --pref_ipcp_cs_issue 4",
+      "binary": "scarab_current",
+      "slurm_options": "--partition=128x24",
+      "memory_overhead_mb": 0
+    },
+    "deep_mlcstr": {
+      "params": "--pref_framework_on 1 --pref_dl0_fill_dcache 1 --pref_num_dcache_prefetchers 1 --pref_dcache_prefetchers TYPE_IPCP,DEST_DCACHE --pref_ipcp_cs_degree 8 --pref_ipcp_gs_degree 8 --pref_ipcp_cs_issue 4 --pref_num_mlc_prefetchers 1 --pref_mlc_prefetchers TYPE_STREAM,DEST_MLC",
+      "binary": "scarab_current",
+      "slurm_options": "--partition=128x24",
+      "memory_overhead_mb": 0
+    },
+    "deep_mlcipcp": {
+      "params": "--pref_framework_on 1 --pref_dl0_fill_dcache 1 --pref_num_dcache_prefetchers 1 --pref_dcache_prefetchers TYPE_IPCP,DEST_DCACHE --pref_ipcp_cs_degree 8 --pref_ipcp_gs_degree 8 --pref_ipcp_cs_issue 4 --pref_num_mlc_prefetchers 1 --pref_mlc_prefetchers TYPE_IPCP,DEST_MLC",
+      "binary": "scarab_current",
+      "slurm_options": "--partition=128x24",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "base",
+    "configs": [
+      "deep",
+      "deep_mlcstr",
+      "deep_mlcipcp"
+    ],
+    "counters": [
+      "IPC"
+    ]
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  },
+  "perf_analyze": {
+    "baseline": "baseline",
+    "counters": [
+      "IPC",
+      "ICACHE_MISS"
+    ],
+    "stat_groups": [
+      "bp",
+      "fetch",
+      "core"
+    ],
+    "compare_all_stats": false,
+    "drift_top_workloads": 5,
+    "drift_top_simpoints": 5,
+    "prompt_budget_tokens": 12000,
+    "threshold_pct": 2.0,
+    "analyzer_cli_cmd": "codex"
+  }
+}

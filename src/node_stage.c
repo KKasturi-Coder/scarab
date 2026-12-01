@@ -64,6 +64,7 @@
 #include "statistics.h"
 #include "thread.h"
 #include "xed-iclass-enum.h"
+#include "pc_profile.h"
 
 /* Macros */
 
@@ -525,6 +526,7 @@ void node_retire() {
     node->ret_op++;
 
     STAT_EVENT(op->proc_id, RET_ALL_INST);
+    pc_profile_retire(op);
 
     remove_from_seq_op_list(td, op);
 

@@ -42,6 +42,7 @@ working on this (ob).
 #include "globals/global_defs.h"
 #include "globals/global_types.h"
 #include "globals/global_vars.h"
+#include "pc_profile.h"
 #include "globals/utils.h"
 
 #include "core.param.h"
@@ -537,6 +538,12 @@ static void dump_stats_array(uns8 proc_id, Flag final, Stat stat_array[], uns nu
 }
 
 void dump_stats(uns8 proc_id, Flag final, Stat stat_array[], uns num_stats) {
+  if (final && proc_id == 0 && stat_array == global_stat_array[proc_id] && num_stats == NUM_GLOBAL_STATS) {
+    if (FULL_WARMUP && !warmup_dump_done[proc_id])
+      pc_profile_reset(); /* warmup dump: start the measured window */
+    else
+      pc_profile_dump();
+  }
   dump_stats_array(proc_id, final, stat_array, num_stats, 0);
 
   if (stat_array == global_stat_array[proc_id] && num_stats == NUM_GLOBAL_STATS)

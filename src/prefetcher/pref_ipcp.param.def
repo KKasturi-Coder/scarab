@@ -1,0 +1,16 @@
+/* CSE220 Lab4: IPCP-style prefetcher parameters.
+   DEF_PARAM(Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(pref_ipcp_ip_table_n      , PREF_IPCP_IP_TABLE_N      , uns  , uns  , 256 ,  )  // IP table entries (direct-mapped)
+DEF_PARAM(pref_ipcp_cspt_n          , PREF_IPCP_CSPT_N          , uns  , uns  , 1024,  )  // complex-stride prediction table
+DEF_PARAM(pref_ipcp_rst_n           , PREF_IPCP_RST_N           , uns  , uns  , 16  ,  )  // region stream table entries
+DEF_PARAM(pref_ipcp_region_lines    , PREF_IPCP_REGION_LINES    , uns  , uns  , 32  ,  )  // lines per region (<=64)
+DEF_PARAM(pref_ipcp_dense_thresh    , PREF_IPCP_DENSE_THRESH    , uns  , uns  , 24  ,  )  // touched lines to call a region dense
+DEF_PARAM(pref_ipcp_cs_degree       , PREF_IPCP_CS_DEGREE       , uns  , uns  , 4   ,  )  // CS lookahead (strides ahead of current)
+DEF_PARAM(pref_ipcp_cs_issue        , PREF_IPCP_CS_ISSUE        , uns  , uns  , 4   ,  )  // max new CS prefetches per access
+DEF_PARAM(pref_ipcp_cplx_degree     , PREF_IPCP_CPLX_DEGREE     , uns  , uns  , 3   ,  )  // CPLX chained predictions
+DEF_PARAM(pref_ipcp_gs_degree       , PREF_IPCP_GS_DEGREE       , uns  , uns  , 6   ,  )  // GS lines ahead
+DEF_PARAM(pref_ipcp_nl_on           , PREF_IPCP_NL_ON           , Flag , Flag , TRUE,  )  // next-line fallback on miss for unclassified PCs
+DEF_PARAM(pref_ipcp_cross_page      , PREF_IPCP_CROSS_PAGE      , Flag , Flag , TRUE,  )  // allow crossing 4KB pages (dcache instance only)
+DEF_PARAM(pref_ipcp_filter_n        , PREF_IPCP_FILTER_N        , uns  , uns  , 64  ,  )  // recent-prefetch filter entries
+DEF_PARAM(pref_ipcp_mlc_scale       , PREF_IPCP_MLC_SCALE       , uns  , uns  , 2   ,  )  // degree multiplier for the MLC instance

@@ -67,6 +67,7 @@
 #include "ramulator.param.h"
 
 #include "ramulator.h"
+#include "pc_profile.h"
 
 /**************************************************************************************/
 /* Macros */
@@ -1318,6 +1319,8 @@ static Flag mem_process_mlc_miss_access(Mem_Req* req, Addr* line_addr, MLC_Data*
       STAT_EVENT(req->proc_id, MLC_MISS);
       STAT_EVENT(req->proc_id, CORE_MLC_MISS);
       STAT_EVENT(req->proc_id, MLC_MISS_ONPATH + req->off_path);
+      if (req->type == MRT_DFETCH)
+        pc_profile_mlc_miss(req->loadPC, req->addr, req->off_path);
     }
     STAT_EVENT(req->proc_id, MLC_MISS_ALL);
     STAT_EVENT(req->proc_id, MLC_MISS_ALL_ONPATH + req->off_path);
